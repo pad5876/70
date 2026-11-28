@@ -9,7 +9,9 @@
 
 - **最新版 v1.0.19**
   - GitHub 直链：https://github.com/pad5876/70/releases/download/v1.0.19/iQOO_Neo8_jailbreak_fixed_v19.apk
-  - **jsDelivr 镜像（国内推荐）**：https://cdn.jsdelivr.net/gh/pad5876/70@master/apk/iQOO_Neo8_v1.0.19.apk
+  - **jsDelivr（fastly，国内推荐）**：https://fastly.jsdelivr.net/gh/pad5876/70@master/apk/iQOO_Neo8_v1.0.19.apk
+  - jsDelivr（gcore）：https://gcore.jsdelivr.net/gh/pad5876/70@master/apk/iQOO_Neo8_v1.0.19.apk
+  - jsDelivr（testingcf）：https://testingcf.jsdelivr.net/gh/pad5876/70@master/apk/iQOO_Neo8_v1.0.19.apk
   - ghproxy 镜像：https://ghproxy.net/https://github.com/pad5876/70/releases/download/v1.0.19/iQOO_Neo8_jailbreak_fixed_v19.apk
   - sha256：`a5f85c654aea48f3d0266bbd6b58664c8508b9d0daa522eaba4a5480467d4d89`
 - 历史版本：https://github.com/pad5876/70/releases
