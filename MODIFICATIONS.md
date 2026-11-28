@@ -1,8 +1,8 @@
 # 相对原包的修改
 
-原包：`iQOO Neo8 越狱 1.0.1`（`com.iqooneo8.dirtyfrag`，2.96 MB，签名 CN=iQOO Neo8 DirtyFrag）。
+原包：`iQOO Neo8 越狱 1.0.1`（`com.iqooneo8.dirtyfrag`，2.96 MB）。
 
-修复版：`dx.root`，**v1.0.16-test**（精简测试版，仅在 BakaSU 上验证）。
+修复版：`dx.root`，`v1.0.19`。
 
 ## 1. 包名与路径对齐
 
@@ -17,7 +17,7 @@
 原包把 ksud 拷到 `<filesDir>/ksud`，而内核模块要的是 `/data/user_de/0/<pkg>/ksud`（DE 父目录）。
 
 - 改为使用 `createDeviceProtectedStorageContext()` + `getFilesDir().getParentFile()`；
-- ksud 直接使用所选管理器 APK 里的 `libksud.so`（**不内置**第三方 ksud）。
+- ksud 优先用管理器的 `libksud.so`；没有时自动取管理器 lib 目录里**最大的 `.so`**（适配 SukiSU 这类 ksud 改名的分支）。
 
 ## 3. 权限
 
@@ -26,8 +26,9 @@
 
 ## 4. 管理器列表
 
-- 移除 SukiSU Ultra（不带 `libksud.so`，官方 DirtyFrag 也不支持它）；
-- 保留 KernelSU / FinaSU / KernelSU Next / BakaSU（**只有 BakaSU 已测试**）。
+- 支持：KernelSU、FinaSU、KernelSU Next、BakaSU、SukiSU Nova、YukiSU；
+- 已移除 SukiSU Ultra（旧包名），由 SukiSU Nova 取代；
+- APatch / Magisk 系因没有 ksud，不支持。
 
 ## 5. 利用链替换
 
@@ -39,8 +40,8 @@
 App 通过读 `/proc/modules` 判断 `kernelsu` 是否加载，普通 App 无权限读该文件，导致成功后仍显示 FAIL。
 已改为以利用器退出码为准。
 
-## 7. 其他
+## 7. 版本与签名
 
-- 版本号 1.0.16-test（versionCode 18），精简版约 5.4 MB；
+- 版本号 1.0.19（versionCode 21）；
 - 签名：独立 debug keystore（CN=DSH Fix），不能覆盖安装原版；
 - 内核模块的 ksud 输出重定向到 `/sdcard/dfk` 便于排查。
